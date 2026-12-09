@@ -24,7 +24,7 @@ class CleanupArtifacts extends Command
              ->addOption('keep', 'k', InputOption::VALUE_OPTIONAL, 'Artifacts to keep per profile', 10);
     }
 
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $keep = (int)$input->getOption('keep');
         $output->writeln("<info>Cleaning up artifacts (keeping last {$keep} per profile)...</info>");

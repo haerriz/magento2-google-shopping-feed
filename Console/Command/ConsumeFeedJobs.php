@@ -37,7 +37,7 @@ class ConsumeFeedJobs extends Command
              ->addOption('limit', 'l', InputOption::VALUE_OPTIONAL, 'Max jobs to process', 10);
     }
 
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $limit = (int)$input->getOption('limit');
         $output->writeln("<info>Processing up to {$limit} queued feed jobs...</info>");

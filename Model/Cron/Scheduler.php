@@ -12,7 +12,7 @@ class Scheduler
      * @param \DateTime|null $now
      * @return bool
      */
-    public function isDue(FeedProfileInterface $profile, \DateTime $now = null): bool
+    public function isDue(FeedProfileInterface $profile, ?\DateTime $now = null): bool
     {
         if (!(bool)$profile->getStatus()) {
             return false;

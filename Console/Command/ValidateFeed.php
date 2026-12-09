@@ -31,7 +31,7 @@ class ValidateFeed extends Command
              ->setDescription('Validate feed profile configurations');
     }
 
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $searchCriteria = $this->searchCriteriaBuilder->create();
         $profiles = $this->profileRepository->getList($searchCriteria)->getItems();

@@ -24,7 +24,7 @@ class MerchantReconcile extends Command
              ->addOption('store', 's', InputOption::VALUE_OPTIONAL, 'Store ID', 0);
     }
 
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $storeId = (int)$input->getOption('store');
         $output->writeln("<info>Reconciling Merchant Center statuses (store={$storeId})...</info>");

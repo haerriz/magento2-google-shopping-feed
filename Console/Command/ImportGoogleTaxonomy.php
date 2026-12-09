@@ -28,7 +28,7 @@ class ImportGoogleTaxonomy extends Command
              ->addOption('url', null, InputOption::VALUE_OPTIONAL, 'Taxonomy URL', self::TAXONOMY_URL);
     }
 
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $url = $input->getOption('url');
         $output->writeln("<info>Fetching taxonomy from: {$url}</info>");
