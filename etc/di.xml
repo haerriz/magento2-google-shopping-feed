@@ -36,8 +36,6 @@
     <!-- TaxonomyRepository: wired into Taxonomy\Mapping for search() fallback -->
     <preference for="Haerriz\GoogleShoppingFeed\Api\TaxonomyRepositoryInterface" type="Haerriz\GoogleShoppingFeed\Model\Taxonomy\TaxonomyRepository" />
 
-    <!-- Preset value object for FeedTemplateInterface -->
-    <preference for="Haerriz\GoogleShoppingFeed\Api\FeedTemplateInterface" type="Haerriz\GoogleShoppingFeed\Model\Template\Preset" />
 
     <preference for="Haerriz\GoogleShoppingFeed\Api\ModifierPipelineInterface" type="Haerriz\GoogleShoppingFeed\Model\Modifier\Pipeline" />
     <preference for="Haerriz\GoogleShoppingFeed\Api\WriterInterface" type="Haerriz\GoogleShoppingFeed\Model\Writer\GoogleXml" />
@@ -59,16 +57,6 @@
                 <item name="rakuten_catalog_v1" xsi:type="object">Haerriz\GoogleShoppingFeed\Model\Writer\Delimited</item>
                 <item name="jsonl" xsi:type="object">Haerriz\GoogleShoppingFeed\Model\Writer\JsonLines</item>
                 <item name="openai_commerce_v1" xsi:type="object">Haerriz\GoogleShoppingFeed\Model\Writer\JsonLines</item>
-            </argument>
-        </arguments>
-    </type>
-
-    <type name="Haerriz\GoogleShoppingFeed\Model\Delivery\DeliveryPool">
-        <arguments>
-            <argument name="adapters" xsi:type="array">
-                <item name="local" xsi:type="object">Haerriz\GoogleShoppingFeed\Model\Delivery\LocalAdapter</item>
-                <item name="ftp" xsi:type="object">Haerriz\GoogleShoppingFeed\Model\Delivery\FtpAdapter</item>
-                <item name="sftp" xsi:type="object">Haerriz\GoogleShoppingFeed\Model\Delivery\SftpAdapter</item>
             </argument>
         </arguments>
     </type>
@@ -111,6 +99,29 @@
                 <item name="haerriz_feed_merchant_reconcile" xsi:type="object">Haerriz\GoogleShoppingFeed\Console\Command\MerchantReconcile</item>
                 <item name="haerriz_feed_consume_jobs" xsi:type="object">Haerriz\GoogleShoppingFeed\Console\Command\ConsumeFeedJobs</item>
             </argument>
+        </arguments>
+    </type>
+
+    <!-- Magento constructs console commands during setup before the default website exists. -->
+    <type name="Haerriz\GoogleShoppingFeed\Console\Command\GenerateFeed">
+        <arguments>
+            <argument name="orchestrator" xsi:type="object">Haerriz\GoogleShoppingFeed\Model\Generation\Orchestrator\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Haerriz\GoogleShoppingFeed\Console\Command\ConsumeFeedJobs">
+        <arguments>
+            <argument name="orchestrator" xsi:type="object">Haerriz\GoogleShoppingFeed\Model\Generation\Orchestrator\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Haerriz\GoogleShoppingFeed\Console\Command\ValidateFeed">
+        <arguments>
+            <argument name="rowBuilder" xsi:type="object">Haerriz\GoogleShoppingFeed\Model\Mapping\RowBuilder\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Haerriz\GoogleShoppingFeed\Console\Command\MerchantSync">
+        <arguments>
+            <argument name="synchronizer" xsi:type="object">Haerriz\GoogleShoppingFeed\Model\Api\ProductSynchronizer\Proxy</argument>
+            <argument name="productProvider" xsi:type="object">Haerriz\GoogleShoppingFeed\Api\ProductProviderInterface\Proxy</argument>
         </arguments>
     </type>
 

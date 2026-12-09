@@ -29,7 +29,6 @@ class SystemInfoTest extends TestCase
         $systemInfo = new SystemInfo($context, $appState, $directoryList, $resourceConnection);
 
         $reflection = new \ReflectionMethod(SystemInfo::class, '_getElementHtml');
-        $reflection->setAccessible(true);
         $html = $reflection->invoke($systemInfo, $element);
 
         $this->assertStringContainsString('System Information', $html);

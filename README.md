@@ -13,7 +13,7 @@ Supported channels: **Google Shopping, Meta/Facebook, Instagram, Snapchat, TikTo
 ## Requirements
 
 - Magento Open Source / Adobe Commerce 2.4.x
-- PHP 8.1 / 8.2 / 8.3
+- PHP 8.1–8.5, subject to the requirements of the installed Magento release
 - Magento cron configured
 - Optional: `phpseclib` (via Magento dependencies) for SFTP
 - Optional: Google Cloud service account for Merchant API sync

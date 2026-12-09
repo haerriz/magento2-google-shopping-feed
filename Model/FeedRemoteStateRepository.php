@@ -6,6 +6,7 @@ use Haerriz\GoogleShoppingFeed\Api\FeedRemoteStateRepositoryInterface;
 use Haerriz\GoogleShoppingFeed\Model\ResourceModel\FeedRemoteState as FeedRemoteStateResource;
 use Haerriz\GoogleShoppingFeed\Model\ResourceModel\FeedRemoteState\CollectionFactory;
 use Magento\Framework\App\ResourceConnection;
+use Magento\Framework\DB\Sql\Expression;
 use Magento\Framework\Exception\CouldNotSaveException;
 
 class FeedRemoteStateRepository implements FeedRemoteStateRepositoryInterface
@@ -74,7 +75,7 @@ class FeedRemoteStateRepository implements FeedRemoteStateRepositoryInterface
         $table = $connection->getTableName('haerriz_google_shopping_feed_remote_state');
 
         $select = $connection->select()
-            ->from($table, ['sync_status', 'cnt' => new \Zend_Db_Expr('COUNT(*)')])
+            ->from($table, ['sync_status', 'cnt' => new Expression('COUNT(*)')])
             ->group('sync_status');
 
         if ($profileId !== null && $profileId > 0) {

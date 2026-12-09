@@ -77,7 +77,7 @@ class FeedExporter
         $this->scopeConfig         = $scopeConfig;
     }
 
-    public function export(FeedProfileInterface $profile, $outputPath, FeedJob $job = null, $limit = null)
+    public function export(FeedProfileInterface $profile, $outputPath, ?FeedJob $job = null, $limit = null)
     {
         $outputPath = preg_replace('#^pub/media/#', '', ltrim((string)$outputPath, '/'));
 
